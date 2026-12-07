@@ -8,7 +8,7 @@
 ########################################################################################################################################################################################################################################################################################################################################################################
 
 ##### Publication citation:
-# Title: Genetic diversity of endangered Acropora spp. corals in Bonaire, Caribbean Netherlands: implications for restoration and gene banking
+# Title: Genetic diversity of endangered Acropora spp. corals in Bonaire: implications for restoration and gene banking
 # Authors: Allison Blanchette, Francesca Virdis, Sanne H. Tuijten, Pearl R. Rivers Key, Don R. Levitan, Sarah E. Lester, Andrew Rassweiler
 
 
@@ -64,9 +64,7 @@ library(viridis)    # for colorblind-friendly palettes
 ####################################################################################################################################################################################
 
 ##### set working directory
-#setwd("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Fragment Analysis Data!\\Allele Tables\\For analysis")
-setwd("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Final code and data\\Github upload")
-#setwd("D:\\Science\\Allie")
+setwd("insert\\working_directory")
 
 
 ##### Load in data
@@ -272,8 +270,8 @@ sens_test <- set_coral_sens[loc = keep_loci_sens]
 # genind_to_genepop converts an object of class genind into a text file compatible with GENEPOP software, as opposed to adegenet which converts an object of class genind into an object of class genpop
 # Intended to be used with diploid msat data with alleles coded with 2 or 3 digits
 # "There is only one population in your dataset" warning is fine (yes, it's all just pop = "Bonaire")
-genind_to_genepop(Apal_g1_f1_singlePop, output = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data analyses\\Genetics\\Other programs\\genepop\\Apal_g1_f1_singlePop_genepop.txt")
-genind_to_genepop(Acer_g1_f1_singlePop, output = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data analyses\\Genetics\\Other programs\\genepop\\Acer_g1_f1_singlePop_genepop.txt")
+genind_to_genepop(Apal_g1_f1_singlePop, output = "Apal_g1_f1_singlePop_genepop.txt") 
+genind_to_genepop(Acer_g1_f1_singlePop, output = "Acer_g1_f1_singlePop_genepop.txt")
 
 
 ##### Targeted for use in micro-checker
@@ -288,8 +286,8 @@ indNames(Acer_g1_f1_singlePop_microchecker) <- rep("Ind", nInd(Acer_g1_f1_single
 
 # Write Genepop file
 # "There is only one population in your dataset" warning is fine (yes, it's all just pop = "Bonaire")
-genind_to_genepop(Apal_g1_f1_singlePop_microchecker, output = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data analyses\\Genetics\\null alleles\\micro-checker\\Apal_g1_f1_singlePop_microchecker.txt")
-genind_to_genepop(Acer_g1_f1_singlePop_microchecker, output = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data analyses\\Genetics\\null alleles\\micro-checker\\Acer_g1_f1_singlePop_microchecker.txt")
+genind_to_genepop(Apal_g1_f1_singlePop_microchecker, output = "Apal_g1_f1_singlePop_microchecker.txt")
+genind_to_genepop(Acer_g1_f1_singlePop_microchecker, output = "Acer_g1_f1_singlePop_microchecker.txt")
 
 
 
@@ -327,14 +325,14 @@ regln.sz = 0.75
 ##### Load in and clean qubit data for DNA concentrations, selecting for just the relevant data columns
 
 # DNA concentrations measured by M.E.
-dna_concentrations_ME <- read_csv("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Genetics collections and lab work\\Protocols\\Protocol data\\3_Qubit_Data_ME.csv") %>% 
+dna_concentrations_ME <- read_csv("Other data for R\\3_Qubit_Data_ME.csv") %>% 
   janitor::clean_names() %>%                                                               # clean up column names
   select(initials:replicate, concentration_1, concentration_2, sample_comments) %>%        # reduce data frame to just columns needed. Each sample was measured twice in a row. qubit_x_ng_ml data were the dilution concentrations of sample in fluorometer; concentration_x were the calculated concentration of original sample
   mutate(species = recode(species, "AC" = "Acer"),
          species = recode(species, "AP" = "Apal"))
 
 # DNA concentrations measured by A.B.
-dna_concentrations_AB <- read_csv("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Genetics collections and lab work\\Protocols\\Protocol data\\3_Qubit_Data_AB.csv") %>% 
+dna_concentrations_AB <- read_csv("Other data for R\\3_Qubit_Data_AB.csv") %>% 
   janitor::clean_names() %>% 
   rename(sample_comments = individual_comments,
          concentration_1 = qubit_reading_1_ug_m_l,
@@ -391,7 +389,7 @@ preservative_comparison_summary <- preservative_comparison_full %>%             
   mutate(se = sd/sqrt(n))
 
 # Export for Supplement (Table S1)
-write.csv(preservative_comparison_full, "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\preservative_comparison_full.csv", row.names = F)
+write.csv(preservative_comparison_full, "preservative_comparison_full.csv", row.names = F)
   
 
 ####################################################################################################################################################################################
@@ -453,7 +451,7 @@ pair.ia(set_coral, sample = 999)
 
 ##### set working directory (necessary for nulls to pull the txt file properly)
 # genepop files created in section 'Convert to genepop file' above
-setwd("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data analyses\\Genetics\\Other programs\\genepop")
+setwd("insert\\working_directory")
 
 
 ##### Run
@@ -522,7 +520,7 @@ null_Acer$null.allele.freq$summary1
 
 ##### set working directory (necessary for nulls to pull the txt file properly)
 # genepop files created in section 'Convert to genepop file' above
-setwd("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data analyses\\Genetics\\Other programs\\genepop")
+setwd("insert\\working_directory")
 
 
 # Convert to genepop file
@@ -657,7 +655,7 @@ genocurve_final <-
   draw_label("Number of MLGs", x = 0.02, y = 0.5, angle = 90, size = axis.title.sz, vjust = 0.5)+  # Y-axis label
   draw_label("Number of loci", x = 0.5, y = 0.02, vjust = 0, size = axis.title.sz)                 # X-axis label
   
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\geno_accumulation_curves.tiff", genocurve_final, dpi=600, units="cm", width = 18, height = 8)
+ggsave("geno_accumulation_curves.tiff", genocurve_final, dpi=600, units="cm", width = 18, height = 8)
 
 
 
@@ -868,13 +866,13 @@ summ_stats <- Num_alleles %>%
 ###### Save csv!
 
 # Apal
-#write.csv(summ_stats, "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\summ_stats_AP.csv", row.names = F)
+#write.csv(summ_stats, "summ_stats_AP.csv", row.names = F)
 
 # Acer
-#write.csv(summ_stats, "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\summ_stats_AC.csv", row.names = F)
+#write.csv(summ_stats, "summ_stats_AC.csv", row.names = F)
 
 # Apal f3
-#write.csv(summ_stats, "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\summ_stats_AP_f3.csv", row.names = F)
+#write.csv(summ_stats, "summ_stats_AP_f3.csv", row.names = F)
 
 
 
@@ -997,7 +995,7 @@ litcomp_summ_stats <- litcomp_all %>%
   select(Species, Population, mean_Na_per_MLG, mean_Na, mean_MLGs, mean_He, Reference, loci_used, Title, Author, Year) %>%  # re-ordering in desired format for publication
   arrange(desc(Species), desc(mean_Na_per_MLG))
 
-write.csv(litcomp_summ_stats, "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\litcomp_summ_stats.csv", row.names = F)
+write.csv(litcomp_summ_stats, "litcomp_summ_stats.csv", row.names = F)
 
 
 ##### Calculate percent of populations that RRB has greater allelic richness than
@@ -1075,7 +1073,7 @@ Acer_g1_f1_inext <- read.csv("Other data for R\\Acer_g1_f1_inext.csv") %>%
   column_to_rownames(var = "unique_allele_ID") %>%
   select(allele_abundance)
 
-# sens_test_inext <- read.csv("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Fragment Analysis Data!\\Allele Tables\\For analysis\\sens_test_inext.csv") %>% 
+# sens_test_inext <- read.csv("sens_test_inext.csv") %>% 
 #   column_to_rownames(var = "unique_allele_ID") %>% 
 #   select(allele_abundance)
 
@@ -1195,16 +1193,16 @@ ggiNEXT(output, type = 1, color.var = "Order.q", grey = T)+
 
 
 # IMPORTANT: save each panel separately. This is necessary because iNEXT was re-applying one species' re-scaling (eg set_breaks) to both plots, such that one panel always had incorrect axes
-#ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig2\\msats_fig2a_wider.tiff", apal_inext_plot, dpi=600, units="cm", width = 8, height = 6)
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig2\\msats_fig2b_wider.tiff", acer_inext_plot, dpi=600, units="cm", width = 8, height = 6)
+#ggsave("msats_fig2a_wider.tiff", apal_inext_plot, dpi=600, units="cm", width = 8, height = 6)
+ggsave("msats_fig2b_wider.tiff", acer_inext_plot, dpi=600, units="cm", width = 8, height = 6)
 
 
 
 fig2<-
   ggdraw()+
-  draw_image("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig2\\msats_fig2a_wider.tiff",
+  draw_image("msats_fig2a_wider.tiff",
              x=-0.22, y=0.02, height=0.9)+
-  draw_image("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig2\\msats_fig2b_wider.tiff",
+  draw_image("msats_fig2b_wider.tiff",
              x=0.26, y=0.02, height=0.9)+
   draw_plot_label(label= c("A","B"), 
                   size=panel.txt.sz,
@@ -1214,8 +1212,8 @@ fig2<-
   draw_label("Average number of alleles", x = 0.02, y = 0.55, vjust = 0.5, angle = 90, size = axis.title.sz)
 
 
-#ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig2\\msats_fig2.tiff", fig2, dpi=600, units="cm", width = 17, height = 17)
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig2\\fig2_260915_PeerJ_revision1.png", fig2, dpi=600, units="cm", width = 16, height = 6, bg = "white")
+#ggsave("msats_fig2.tiff", fig2, dpi=600, units="cm", width = 17, height = 17)
+ggsave("fig2_260915_PeerJ_revision1.png", fig2, dpi=600, units="cm", width = 16, height = 6, bg = "white")
 
 
 
@@ -1232,13 +1230,13 @@ dev.off()
 dev.off()
 
 # Apal
-# tiff("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\figSX_Apal_rares.tiff", width = 18, height = 15, units = "cm", res = 600) # important for plot to get exported correctly
+# tiff("figSX_Apal_rares.tiff", width = 18, height = 15, units = "cm", res = 600) # important for plot to get exported correctly
 # set_coral <- Apal_g1_f1
 # set_par <- par(mfrow = c(3, 4), mar = c(2, 2, 2, 1), oma = c(4, 4, 4, 1))
 # set_title <- "Acropora palmata"
 
 # Acer
-tiff("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\figSX_Acer_rares.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
+tiff("figSX_Acer_rares.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
 set_coral <- Acer_g1_f1
 set_par <- par(mfrow = c(2, 4), mar = c(2, 2, 2, 1), oma = c(4, 4, 4, 1))
 set_title <- "Acropora cervicornis"
@@ -1278,7 +1276,7 @@ dev.off()
 ########## Load in spatial data ##########
 
 ##### Load in RRFB donor-colony coordinate data
-Sourcepatches_Acp_gx <- read.csv("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genotype source patches\\Sourcepatches_Acp_coords.csv") %>% 
+Sourcepatches_Acp_gx <- read.csv("Sourcepatches_Acp_coords.csv") %>% 
   mutate_at(c("Long", "Lat"), as.numeric)
 
 remove_list_AC <- c("G02", "G21", "G25")
@@ -1297,11 +1295,11 @@ Source_AP <- Sourcepatches_Acp_gx %>%
 ##### Load in sub-population/genotype designation key and extra meta-data from RRB
 
 # Subpop key
-Subpops_key <- read.csv("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genotype source patches\\Subpops_key.csv") %>% 
+Subpops_key <- read.csv("Subpops_key.csv") %>% 
   separate(ID, into = c("Species", "Genotype"), sep = "_")
 
 # RRB metadata
-Sourcepatches_Acropora <- read.csv("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genotype source patches\\Sourcepatches_Acropora.csv") 
+Sourcepatches_Acropora <- read.csv("Sourcepatches_Acropora.csv") 
 
 
 ##### Add additional metadata and subpop key to rrb harvesting coordinates
@@ -1311,7 +1309,7 @@ Source_AP_meta <- Source_AP %>%
   left_join(Subpops_key) %>% 
   mutate(ID = paste(Species, Genotype, sep = "_"))
 
-write.csv(Source_AP_meta, "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\Source_AP_meta.csv", row.names = F)
+write.csv(Source_AP_meta, "Source_AP_meta.csv", row.names = F)
 
 Source_AC_meta <- Source_AC %>% 
   mutate(Species = "AC") %>% 
@@ -1319,7 +1317,7 @@ Source_AC_meta <- Source_AC %>%
   left_join(Subpops_key) %>% 
   mutate(ID = paste(Species, Genotype, sep = "_"))
 
-write.csv(Source_AC_meta, "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\Source_AC_meta.csv", row.names = F)
+write.csv(Source_AC_meta, "Source_AC_meta.csv", row.names = F)
 
 
 ##### Set crs for donor-colony coordinates
@@ -1341,7 +1339,7 @@ harvest_points_AC_g2 <- st_as_sf(Source_AC_meta, coords= c("Long","Lat"), crs= 4
 ##### Load in Bonaire shapefile 
 
 # Load in Bonaire shapefile
-bonaire.map <- sf::st_read("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Bonaire shapefiles\\BES_admin\\BES_admin\\BES_adm1.shp") %>%
+bonaire.map <- sf::st_read("BES_admin\\BES_adm1.shp") %>%
   dplyr::filter(NAME_1 == "Bonaire") %>% 
   st_transform(crs= 4326) %>%                                 
   st_transform(crs = 32619)
@@ -1458,7 +1456,7 @@ apal_harvest <-
         legend.text = element_blank(),
         legend.position = "none")
 
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig1\\fig1a_apal.tiff", apal_harvest, dpi=600, units="cm", width = 8.4, height = 7)
+ggsave("fig1a_apal.tiff", apal_harvest, dpi=600, units="cm", width = 8.4, height = 7)
 
 
 
@@ -1486,7 +1484,7 @@ ggplot() +
         legend.text = element_text(color="black", size = leg.txt.sz),
         legend.position = "none")
   
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig1\\fig1a_acer.tiff", acer_harvest, dpi=600, units="cm", width = 8.4, height = 7)
+ggsave("fig1a_acer.tiff", acer_harvest, dpi=600, units="cm", width = 8.4, height = 7)
   
 
 
@@ -1496,7 +1494,7 @@ fig1_legend <- get_legend(
     guides(fill = guide_legend(override.aes = list(shape = 21, size = 3)))+
     theme(legend.position = "right"))
 
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig1\\fig1_legend.tiff", fig1_legend, dpi=600, units="cm", width = 2, height = 3)
+ggsave("fig1_legend.tiff", fig1_legend, dpi=600, units="cm", width = 2, height = 3)
 
 
 
@@ -1619,7 +1617,7 @@ dev.off()
 dev.off()
 
 # open tiff device
-tiff('C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig1\\fig1b_matchX.tiff', units="cm", width = 16, height = 5, res=600)
+tiff('fig1b_matchX.tiff', units="cm", width = 16, height = 5, res=600)
 
 # set panels and margins and tiff environment
 par(mfrow = c(1,2), mar = c(1.5, 1.5, 0.5, 0.5), oma = c(1.5, 1.5, 0.5, 0.5)) # c(bottom, left, top, right) # oma = outer margins
@@ -1662,7 +1660,7 @@ dev.off()
 ########## Percent patches harvested from ##########
 
 ##### Load in stinapa survey areas
-survey.areas <- sf::st_read("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Acropora patch mapping\\STINAPA_Mapped_Areas.shp") %>%
+survey.areas <- sf::st_read("STINAPA_Mapped_Areas.shp") %>%
   st_transform(crs= 3857) %>%                                 # QGIS layer was EPSG: 3857
   st_transform(crs = 32619)                                   # transform to 32619 (UTM 19N) because it enables st_intersects(): 4326 is coordinates, so unites are in degrees, but 32619 is a projected crs (flattened to 2D) so its units are in meters
 
@@ -1730,7 +1728,7 @@ set_title <- "Acropora cervicornis"
 
 
 ##### Load in and tidy up Acropora patch polygons shapefile 
-stinapa.map <- sf::st_read("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Acropora patch mapping\\STINAPA_mapping_patches.shp") %>% 
+stinapa.map <- sf::st_read("STINAPA_mapping_patches.shp") %>% 
   st_transform(crs= 4326) %>%                                 # QGIS layer was EPSG: 4326
   st_transform(crs = 32619) %>%                               # transform to 32619 (UTM 19N) because it enables st_intersects(): 4326 is coordinates, so unites are in degrees, but 32619 is a projected crs (flattened to 2D) so its units are in meters
   mutate(Species = recode(Species, "ACEr" = "ACER")) %>%      # clean up typo
@@ -1897,8 +1895,8 @@ harvest.cols <- c("navy", "orange2")
             legend.show = F)
 
 
-tmap_save(filename = "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\overlapmap_AP.tiff", overlapmap_AP, dpi=600, units="cm", width = 8.5)
-#tmap_save(filename = "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\overlapmap_AC.tiff", overlapmap_AC, dpi=600, units="cm", width = 8.5)
+tmap_save(filename = "overlapmap_AP.tiff", overlapmap_AP, dpi=600, units="cm", width = 8.5)
+#tmap_save(filename = "overlapmap_AC.tiff", overlapmap_AC, dpi=600, units="cm", width = 8.5)
 
 
 
@@ -2101,7 +2099,7 @@ fig3 <- plot_grid(
 
 
 # Save!
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\fig3\\msats_fig3_PeerJ_revision1.png", fig3, dpi=600, units="cm", width = 16, height = 6, bg = "white")
+ggsave("msats_fig3_PeerJ_revision1.png", fig3, dpi=600, units="cm", width = 16, height = 6, bg = "white")
 
 
 
@@ -2234,7 +2232,7 @@ fstat_table <- as.data.frame(fstat.mat2) # Convert to data frame
 fstat_table
 
 # Save csv
-set_filepath <- "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\"
+set_filepath <- "C:\\Users\\insert\\folder\\you\\want\\to\\save\\to"
 write.csv(fstat_table, paste(set_filepath, set_name_mat, set_name_sp, sep = ""), row.names = F)
 
 
@@ -2525,7 +2523,7 @@ fig4_labeled <- ggdraw() +
   draw_label("Bruvo genetic distance", x = 0.02, y = 0.55, vjust = 0.5, angle = 90, size = 14)
 
 
-ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Figures\\msats_fig4.2.tiff", fig4_labeled, dpi=600, units="cm", width = 8.5, height = 17)
+ggsave("msats_fig4.2.tiff", fig4_labeled, dpi=600, units="cm", width = 8.5, height = 17)
 
 
 
@@ -2559,20 +2557,13 @@ ggsave("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Ac
 
 # Allie's computer - final
 # Note - for Acer, w read in Acer_g2_f1 to retain G21 in individual pairwise comparisons, but 'Un' pop (just G21) gets dropped from analyses at sub-population level
-#input <- readgenotypedata("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Fragment Analysis Data!\\Allele Tables\\For analysis\\Apal_g1_f1_related.txt")
-input <- readgenotypedata("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Fragment Analysis Data!\\Allele Tables\\For analysis\\Acer_g2_f1_related.txt")
-
-# Allie's computer - other 
-#input <- readgenotypedata ("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Fragment Analysis Data!\\Allele Tables\\For analysis\\Acer_g1_f1_related.txt")
-#input <-  readgenotypedata("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Fragment Analysis Data!\\Allele Tables\\For analysis\\sens_test_related.txt")
-#input <- readgenotypedata("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Fragment Analysis Data!\\Allele Tables\\For analysis\\Apal_g1_f3_related.txt")
+input <- readgenotypedata("Apal_g1_f1_related.txt")
+#input <- readgenotypedata("Acer_g2_f1_related.txt")
+#input <-  readgenotypedata("sens_test_related.txt")
+#input <- readgenotypedata("Apal_g1_f3_related.txt")
 
 
-# Scott's computer
-# input <- readgenotypedata("D:\\Science\\Allie\\Apal_g1_f1_related.txt")
-#input <- readgenotypedata("D:\\Science\\Allie\\Acer_g2_f1_related.txt")
-#input <- readgenotypedata("D:\\Science\\Allie\\sens_test_related.txt")
-#input <- readgenotypedata("D:\\Science\\Allie\\Apal_g1_f3_related.txt")
+
 
 ##### Calculate all relatedness estimators
 
@@ -2587,11 +2578,11 @@ related_est_df_cleaned <- related_est_df %>%
     separate(ind1.id, into = c("Population_1", "Species_1", "Genotype_1"), sep = "_") %>% 
     separate(ind2.id, into = c("Population_2", "Species_2", "Genotype_2"), sep = "_")
 
-#write.csv(related_est_df_cleaned, file = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\related_est_df_Apal_g1_f1.csv", row.names = F)
-#write.csv(related_est_df_cleaned, file = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\related_est_df_Acer_g2_f1.csv", row.names = F)
+#write.csv(related_est_df_cleaned, file = "related_est_df_Apal_g1_f1.csv", row.names = F)
+#write.csv(related_est_df_cleaned, file = "related_est_df_Acer_g2_f1.csv", row.names = F)
 
-#write.csv(related_est_df_cleaned, file = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\related_est_df_Acer_g1_f1.csv", row.names = F)
-#write.csv(related_est_df_cleaned, file = "C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data files\\Genetics\\Downstream_created\\related_est_df_Apal_f3.csv", row.names = F)
+#write.csv(related_est_df_cleaned, file = "related_est_df_Acer_g1_f1.csv", row.names = F)
+#write.csv(related_est_df_cleaned, file = "related_est_df_Apal_f3.csv", row.names = F)
 
 
 # Calculate overall means of each estimator
@@ -2623,14 +2614,14 @@ related_est_summary <- related_est_df %>%
 # Save for focal coral species
 
 # Apal
-#write.csv(related_est_summary, "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\related_est_summary_Apal_g1_f1.csv", row.names = F)
+#write.csv(related_est_summary, "related_est_summary_Apal_g1_f1.csv", row.names = F)
 
 # Acer
-#write.csv(related_est_summary, "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\related_est_summary_Acer_g1_f1.csv", row.names = F)
-#write.csv(related_est_summary, "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\related_est_summary_Acer_g2_f1.csv", row.names = F)
+#write.csv(related_est_summary, "related_est_summary_Acer_g1_f1.csv", row.names = F)
+#write.csv(related_est_summary, "related_est_summary_Acer_g2_f1.csv", row.names = F)
 
 # Apal f3
-#write.csv(related_est_summary, "C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\related_est_summary_Apal_g1_f3.csv", row.names = F)
+#write.csv(related_est_summary, "related_est_summary_Apal_g1_f3.csv", row.names = F)
 
 
 ########## Relatedness heatmap ##########
@@ -2711,8 +2702,7 @@ ggplot(relatedness_to_plot , aes(x = Genotype_2, y = Genotype_1,
 # input <- load-ins above
 
 ##### set working directory for R to save expected and observed reltedness values as csvs. Make sure to move and rename after so that they don't get re-written!
-setwd("C:\\Users\\rassweiler\\Documents\\PhD Research!\\Bonaire\\Data analyses\\Genetics\\relatedness\\related and coancestry\\grouprel outputs")
-#setwd("D:\\Science\\Allie\\grouprel outputs 260125")
+setwd("insert\\working_directory")
 
 ##### Run grouprel()
 # only 1 estimator can be used at a time
@@ -2748,21 +2738,21 @@ grouprel(genotypes = input$gdata, estimatorname="trioml", usedgroups = "all", it
 # read in Apal_g1_f1 data
 # obsv <- read.csv("260125_1000iter_trioml\\observed-r_Apal_g1_f1.csv")
 # expec <- read.csv("260125_1000iter_trioml\\expectedrel_Apal_g1_f1.csv")
-# obsv_overall <- read.csv("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\related_est_summary_Apal.csv")[6,2]
+# obsv_overall <- read.csv("related_est_summary_Apal.csv")[6,2]
 # col_renames <- c(obsv$within, "Overall") # pull population names in the order they're listed in 'observed', plus add in "Overall" at end
 # colnames(expec)[2:7] <- col_renames  # rename columns in expected based on subpop ordering in observed
 
 # read in Acer_g2_f1 data
 # obsv <- read.csv("260125_1000iter_trioml\\observed-r_Acer_g2_f1.csv")
 # expec <- read.csv("260125_1000iter_trioml\\expectedrel_Acer_g2_f1.csv")
-# obsv_overall <- read.csv("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\related_est_summary_Acer_g2_f1.csv")[5,2]
+# obsv_overall <- read.csv("related_est_summary_Acer_g2_f1.csv")[5,2]
 # col_renames <- c(obsv$within, "Overall") # pull population names in the order they're listed in 'observed', plus add in "Overall" at end
 # colnames(expec)[2:6] <- col_renames  # rename columns in expected based on subpop ordering in observed
 
 # read in Apal_g1_f3 data
 obsv <- read.csv("260125_1000iter_trioml\\observed-r_Apal_g1_f3.csv")
 expec <- read.csv("260125_1000iter_trioml\\expectedrel_Apal_g1_f3.csv")
-obsv_overall <- read.csv("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Tables\\related_est_summary_Apal_g1_f3.csv")[6,2]
+obsv_overall <- read.csv("related_est_summary_Apal_g1_f3.csv")[6,2]
 col_renames <- c(obsv$within, "Overall") # pull population names in the order they're listed in 'observed', plus add in "Overall" at end
 colnames(expec)[2:7] <- col_renames  # rename columns in expected based on subpop ordering in observed
 
@@ -2775,19 +2765,19 @@ colnames(expec)[2:7] <- col_renames  # rename columns in expected based on subpo
 # Also, set for-loop settings
 
 # Apal initial set up 
-# tiff("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\figSX_Apal_rels.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
+# tiff("figSX_Apal_rels.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
 # set_title <- "Acropora palmata"
 # panel_pops <- c("NoNo", "CeCe", "SoSo", "KlKl", "LaLa", "Overall")
 # panel_titles <- c("North", "Central", "South", "Klein", "Lac Bay", "Overall")
 
 # Acer initial set up 
-# tiff("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\figSX_Acer_rels.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
+# tiff("figSX_Acer_rels.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
 # set_title <- "Acropora cervicornis"
 # panel_pops <- c("NoNo", "CeCe", "SoSo", "KlKl", "Overall")
 # panel_titles <- c("North", "Central", "South", "Klein", "Overall")
 
 # Apal f3 initial set up 
-tiff("C:\\Users\\rassweiler\\Documents\\Publishing\\Ch1_Microsatellites RRB Acropora\\Supplement\\figSX_Apal_f3_rels.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
+tiff("figSX_Apal_f3_rels.tiff", width = 18, height = 11, units = "cm", res = 600) # important for plot to get exported correctly
 set_title <- "Acropora palmata (with 6 Acer loci)"
 panel_pops <- c("NoNo", "CeCe", "SoSo", "KlKl", "LaLa", "Overall")
 panel_titles <- c("North", "Central", "South", "Klein", "Lac Bay", "Overall")
